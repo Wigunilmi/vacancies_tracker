@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     JWT_SECRET_KEY: str = "change-me-in-production"
     JWT_EXPIRE_MINUTES: int = 60
     SYNC_ENABLED: bool = False
+    SYNC_INTERVAL_MINUTES: int = 360
+    SYNC_SOURCES: str = "arbeitnow,jobicy"
     TELEGRAM_BOT_TOKEN: str = ""
 
     model_config = SettingsConfigDict(
