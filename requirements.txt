@@ -3,6 +3,8 @@ uvicorn[standard]
 sqlalchemy
 alembic
 pydantic-settings
+pydantic[email]
+python-multipart
 httpx
 apscheduler
 python-jose[cryptography]
