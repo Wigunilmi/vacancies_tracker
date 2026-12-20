@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.v1.analytics import router as analytics_router
 from app.api.v1.applications import router as applications_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.health import router as health_router
@@ -29,3 +30,4 @@ app.include_router(vacancies_router)
 app.include_router(sync_router)
 app.include_router(profiles_router)
 app.include_router(applications_router)
+app.include_router(analytics_router)

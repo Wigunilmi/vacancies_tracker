@@ -4,6 +4,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 
 from app.core.config import settings
 from app.db.session import SessionLocal
+from app.services.notifier import notify_matching_profiles
 from app.services.sync import sync_source
 from app.sources.registry import list_sources
 
@@ -46,6 +47,16 @@ def run_scheduled_sync() -> None:
             logger.exception("Unexpected error during scheduled sync for '%s'", source_name)
         finally:
             db.close()
+
+    if settings.TELEGRAM_BOT_TOKEN.strip():
+        notify_db = SessionLocal()
+        try:
+            sent = notify_matching_profiles(notify_db)
+            logger.info("Telegram notifications sent: %d", sent)
+        except Exception:
+            logger.exception("Unexpected error during Telegram notification dispatch")
+        finally:
+            notify_db.close()
 
 
 def get_scheduler() -> BackgroundScheduler | None:
