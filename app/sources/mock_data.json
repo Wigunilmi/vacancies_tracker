@@ -1,0 +1,74 @@
+[
+  {
+    "external_id": "mock-py-backend-001",
+    "title": "Junior Python Backend Developer",
+    "company_name": "CloudPulse Labs",
+    "location": "Remote (EU)",
+    "is_remote": true,
+    "url": "https://example.com/jobs/mock-py-backend-001",
+    "description": "Build REST APIs with FastAPI, SQLAlchemy 2.0, and PostgreSQL.",
+    "tags": ["python", "fastapi", "sqlalchemy", "backend"],
+    "job_types": ["full-time"],
+    "published_at": "2026-12-18T10:00:00+00:00"
+  },
+  {
+    "external_id": "mock-py-intern-002",
+    "title": "Python Backend Intern",
+    "company_name": "DataForge Systems",
+    "location": "Berlin, Germany",
+    "is_remote": false,
+    "url": "https://example.com/jobs/mock-py-intern-002",
+    "description": "Assist the platform team with data pipelines, pytest suites, and API endpoints.",
+    "tags": ["python", "intern", "pytest", "backend"],
+    "job_types": ["internship"],
+    "published_at": "2026-12-17T14:30:00+00:00"
+  },
+  {
+    "external_id": "mock-fastapi-mid-003",
+    "title": "Backend Engineer (Python / FastAPI)",
+    "company_name": "FinStream Technologies",
+    "location": "Remote",
+    "is_remote": true,
+    "url": "https://example.com/jobs/mock-fastapi-mid-003",
+    "description": "Design asynchronous microservices, background workers, and event-driven APIs.",
+    "tags": ["python", "fastapi", "asyncio", "postgresql"],
+    "job_types": ["full-time"],
+    "published_at": "2026-12-16T09:15:00+00:00"
+  },
+  {
+    "external_id": "mock-django-dev-004",
+    "title": "Python / Django Developer",
+    "company_name": "RetailMetric",
+    "location": "Warsaw, Poland",
+    "is_remote": false,
+    "url": "https://example.com/jobs/mock-django-dev-004",
+    "description": "Maintain and scale internal analytics portal and partner integrations.",
+    "tags": ["python", "django", "rest", "docker"],
+    "job_types": ["full-time"],
+    "published_at": "2026-12-15T12:00:00+00:00"
+  },
+  {
+    "external_id": "mock-data-intern-005",
+    "title": "Software Engineering Intern (Backend)",
+    "company_name": "NovaGrid AI",
+    "location": "Remote (Worldwide)",
+    "is_remote": true,
+    "url": "https://example.com/jobs/mock-data-intern-005",
+    "description": "Work on ingestion adapters, SQLite/Postgres migrations, and automated testing.",
+    "tags": ["intern", "python", "sql", "alembic"],
+    "job_types": ["internship", "part-time"],
+    "published_at": "2026-12-14T08:45:00+00:00"
+  },
+  {
+    "external_id": "mock-platform-eng-006",
+    "title": "Junior Backend Platform Engineer",
+    "company_name": "OrbitPay",
+    "location": "Amsterdam, Netherlands",
+    "is_remote": false,
+    "url": "https://example.com/jobs/mock-platform-eng-006",
+    "description": "Develop payment reconciliation services and monitoring endpoints in Python.",
+    "tags": ["python", "backend", "api", "linux"],
+    "job_types": ["full-time"],
+    "published_at": "2026-12-13T16:20:00+00:00"
+  }
+]
