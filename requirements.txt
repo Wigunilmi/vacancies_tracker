@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+pydantic-settings
+httpx
+apscheduler
+python-jose[cryptography]
+bcrypt
+pytest
+ruff
