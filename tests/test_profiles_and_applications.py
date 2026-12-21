@@ -140,3 +140,30 @@ def test_applications_crud_status_transition_and_isolation(
     del_resp = client.delete(f"/api/v1/applications/{app_id}", headers=h1)
     assert del_resp.status_code == 204
     assert client.get("/api/v1/applications", headers=h1).json() == []
+
+
+def test_profile_matches_multiword_keyword_synonyms(
+    client: TestClient,
+    db_session: Session,
+    register_and_login: Callable[[str, str], dict[str, str]],
+) -> None:
+    sync_source(db_session, "mock")
+    headers = register_and_login("kw@example.com", "password123")
+
+    create_resp = client.post(
+        "/api/v1/profiles",
+        headers=headers,
+        json={
+            "name": "Multiword Profile",
+            "keywords": ["python backend dev"],
+            "remote_only": True,
+        },
+    )
+    assert create_resp.status_code == 201
+    profile_id = create_resp.json()["id"]
+
+    matches_resp = client.get(f"/api/v1/profiles/{profile_id}/matches", headers=headers)
+    assert matches_resp.status_code == 200
+    titles = [item["title"] for item in matches_resp.json()["items"]]
+    assert "Junior Python Backend Developer" in titles
+    assert "Backend Engineer (Python / FastAPI)" in titles

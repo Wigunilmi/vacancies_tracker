@@ -1,12 +1,13 @@
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import String, cast, func, or_, select
+from sqlalchemy import String, cast, func, select
 from sqlalchemy.orm import Session
 
 from app.db.models import Vacancy
 from app.db.session import get_db
 from app.schemas.vacancy import VacancyListResponse, VacancyResponse
+from app.services.search import build_vacancy_text_condition, tokenize_query
 
 router = APIRouter(prefix="/api/v1/vacancies", tags=["vacancies"])
 
@@ -32,14 +33,14 @@ def list_vacancies(
     filters = []
 
     if q and q.strip():
-        pattern = f"%{q.strip()}%"
-        filters.append(
-            or_(
-                Vacancy.title.ilike(pattern),
-                Vacancy.company_name.ilike(pattern),
-                Vacancy.description.ilike(pattern),
+        tokens = tokenize_query(q)
+        if tokens:
+            filters.append(
+                build_vacancy_text_condition(
+                    tokens,
+                    [Vacancy.title, Vacancy.company_name, Vacancy.description, Vacancy.tags],
+                )
             )
-        )
 
     if source and source.strip():
         filters.append(Vacancy.source == source.strip())

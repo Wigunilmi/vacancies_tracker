@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
-from sqlalchemy import String, cast, func, or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
@@ -13,6 +13,7 @@ from app.schemas.profile import (
     SearchProfileUpdate,
 )
 from app.schemas.vacancy import VacancyListResponse, VacancyResponse
+from app.services.search import build_vacancy_text_condition, tokenize_query
 
 router = APIRouter(prefix="/api/v1/profiles", tags=["profiles"])
 
@@ -121,11 +122,16 @@ def get_profile_matches(
     if profile.keywords:
         keyword_clauses = []
         for kw in profile.keywords:
-            pattern = f"%{kw}%"
-            keyword_clauses.append(Vacancy.title.ilike(pattern))
-            keyword_clauses.append(Vacancy.description.ilike(pattern))
-            keyword_clauses.append(cast(Vacancy.tags, String).ilike(pattern))
-        filters.append(or_(*keyword_clauses))
+            kw_tokens = tokenize_query(kw)
+            if kw_tokens:
+                keyword_clauses.append(
+                    build_vacancy_text_condition(
+                        kw_tokens,
+                        [Vacancy.title, Vacancy.description, Vacancy.tags],
+                    )
+                )
+        if keyword_clauses:
+            filters.append(or_(*keyword_clauses))
 
     total = db.scalar(select(func.count()).select_from(Vacancy).where(*filters)) or 0
     items = list(
