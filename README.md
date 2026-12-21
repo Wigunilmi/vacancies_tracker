@@ -2,6 +2,9 @@
 
 A backend REST API for aggregating job and internship listings from multiple sources, matching them against personal search profiles, tracking application statuses, and viewing market analytics. Built with FastAPI, SQLAlchemy 2.0, and Alembic.
 
+## DEMO URL (backend): https://job-tracker-api-5toq.onrender.com/docs 
+might take a minute for first resfresh after long time-no use
+
 ## Stack & Architecture
 
 - **Framework:** FastAPI + Pydantic v2 (`pydantic-settings`)
