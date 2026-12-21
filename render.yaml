@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: job-tracker-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SYNC_ENABLED
+        value: "false"
+      - key: SYNC_INTERVAL_MINUTES
+        value: "360"
+      - key: SYNC_SOURCES
+        value: "arbeitnow,jobicy"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
